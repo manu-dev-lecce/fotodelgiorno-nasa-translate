@@ -1,0 +1,44 @@
+<div id="particles-js" class="centrato" [style.background-image]="backgroundImageStyle">
+</div>
+
+<div class="centrato-content" style="position: relative;">
+    <!-- Wrapper per l'immagine di sfondo -->
+    <div class="background-image" [style.background-image]="backgroundImageStyle" style="filter: brightness(25%); background-size: cover; background-position: center; position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></div>
+
+    <!-- Contenuto centrato sopra l'immagine di sfondo -->
+    <div style="position: relative; z-index: 1;">
+        <p *ngIf="isLoading" class="text-gray-800 py-4">Caricamento in corso...</p>
+        <p *ngIf="errorMessage" class="text-red-400 py-4">{{ errorMessage }}</p>
+
+        <ng-container *ngIf="imageData">
+            <h1 class="text-3xl font-bold mb-4">{{ imageData.title }}</h1>
+
+            <img *ngIf="imageData.media_type === 'image' && imageData.url"
+                 [src]="imageData.url"
+                 [alt]="imageData.title"
+                 class="mx-auto my-4 max-w-2xl w-full rounded shadow-lg">
+
+            <p *ngIf="imageData.media_type === 'video' && imageData.url" class="mb-4">
+                <a [href]="imageData.url" target="_blank" rel="noopener noreferrer" class="text-white underline">
+                    Guarda il video del giorno della NASA
+                </a>
+            </p>
+
+            <div class="explanation mt-4">
+                <p><strong>Date:</strong> {{ imageData.date }}</p>
+                <p><strong>Explanation:</strong> {{ imageData.explanation }}</p>
+                <p class="traduzione" *ngIf="translatedText"><strong>Tradotta in Italiano:</strong> {{ translatedText }}</p>
+                <p *ngIf="translationError">{{ translationError }}</p>
+                <p *ngIf="imageData.copyright"><strong>Credit:</strong> {{ imageData.copyright }}</p>
+                <p>Ringraziamenti alla NASA e a DeepL per la fornitura delle API REST</p>
+            </div>
+        </ng-container>
+    </div>
+</div>
+
+<footer class="footer">
+<img class="immagine" src="assets/Senzanome2.webp" alt="LOGO UFFICIALE DI VETRINA INFORMATICA"> <a
+        href="https://www.vetrinainformatica.it" target="_blank" class="text-white">&copy; Vetrina
+        Informatica.Tutti i diritti riservati 2023/2024</a>.
+
+</footer>
